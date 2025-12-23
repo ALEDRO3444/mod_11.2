@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Clima</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>
+            <svg class="icon-xl" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+            </svg>
+            Mi Clima
+        </h1>
+        <p>Pronóstico del tiempo en tiempo real</p>
+    </header>
+
+    <div class="weather-app">
+
+        <!-- Controles -->
+        <div class="controls">
+            <div class="search-box">
+                <svg class="icon-input" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="M21 21l-4.3-4.3"/>
+                </svg>
+                <input type="text" id="citySearch" placeholder="Buscar ciudad...">
+                <button id="searchBtn">Buscar</button>
+            </div>
+
+            <div class="actions">
+                <button id="locationBtn" class="btn-icon" title="Usar mi ubicación">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/>
+                        <circle cx="12" cy="9" r="2.5"/>
+                    </svg>
+                </button>
+
+                <button id="unitToggle" class="btn-toggle">°C</button>
+            </div>
+        </div>
+
+        <!-- Clima actual -->
+        <div class="current-weather" id="currentWeather">
+            <div class="loading">Cargando...</div>
+        </div>
+
+        <!-- Pronóstico -->
+        <div class="forecast-section">
+            <h2>Pronóstico de 5 días</h2>
+            <div class="forecast-grid" id="forecastGrid"></div>
+        </div>
+
+        <!-- Favoritos -->
+        <div class="favorites-section">
+            <h2>Ciudades Favoritas</h2>
+            <div class="favorites-list" id="favoritesList">
+                <p class="empty-state">No hay ciudades favoritas aún</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal error -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content error">
+            <h3>Error</h3>
+            <p id="errorMessage"></p>
+            <button class="btn" onclick="document.getElementById('errorModal').classList.remove('active')">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
